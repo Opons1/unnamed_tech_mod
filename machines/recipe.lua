@@ -9,8 +9,47 @@ function unnamed_tech_mod.create_recipe_type(name, description, input_slots, out
         output_slots = output_slots or 1,
     }
 end
+--will be used
+local function register_engine_recipe(recipe_type, input, output, time)
+    if recipe_type == "shaped" then
+        input = {
+            {input[1], input[2], input[3]},
+            {input[4], input[5], input[6]},
+            {input[7], input[8], input[9]}
+        }
+    end
+
+    if recipe_type == "shaped" or recipe_type == "shapeless" then
+        core.register_craft({
+            type = recipe_type,
+            output = output[1],
+            recipe = input
+        })
+
+    elseif recipe_type == "cooking" then
+        core.register_craft({
+            type = "cooking",
+            output = output[1],
+            recipe = input[1],
+            cooktime = time
+        })
+
+    elseif recipe_type == "fuel" then
+        core.register_craft({
+            type = "fuel",
+            recipe = input[1],
+            burntime = time
+        })
+    end
+end
 --override means you are willing to override the existing recipe
 function unnamed_tech_mod.add_recipe(recipe_type, input, output, time, process_type, process_info, override)
+
+    if recipe_type == "shaped" or recipe_type == "shapeless" or recipe_type == "cooking" or recipe_type == "fuel" then
+        register_engine_recipe(recipe_type, input, output, time)
+        return
+    end
+
     local recipes = unnamed_tech_mod.recipe_types[recipe_type]
     assert(recipes, "Recipe type " .. recipe_type .. "does not exist!")
     assert(type(input) == "table", "Input must be a table!")
@@ -18,7 +57,7 @@ function unnamed_tech_mod.add_recipe(recipe_type, input, output, time, process_t
     assert(#input <= recipes.input_slots, "Number of inputs cannot exceed input slots!")
     assert(#output <= recipes.output_slots, "Number of outputs cannot exceed output slots!")
 
-    local key = "none"
+    local key
     local count = {}
     local items = {}
 
@@ -31,24 +70,56 @@ function unnamed_tech_mod.add_recipe(recipe_type, input, output, time, process_t
     key = table.concat(items, ",")
 
     --overriding needs to be explicitly stated
-    assert(override or not unnamed_tech_mod.recipe_types[recipe_type].recipes[key], "Recipe already exists and override is not enabled!")
-    
+    --just installed luacheck and it complains that this line was too long
+    --so i broke the lines back
+    assert(override or not unnamed_tech_mod.recipe_types[recipe_type].recipes[key],
+        "Recipe already exists and override is not enabled!")
     core.log("action", "Adding recipe with key " .. key)
     unnamed_tech_mod.recipe_types[recipe_type].recipes[key] = {
-        count = count, 
+        count = count,
         output = output,
         items = items,
         time = time,
         process_type = process_type,
         process_info = process_info
     }
+
+    if recipe_type == "shaped" then
+        core.register_craft({
+            output = output[1],
+            recipe = input,
+            type = "shaped"
+        })
+    elseif recipe_type == "shapeless" then
+        core.register_craft({
+            output = output[1],
+            recipe = input,
+            type = "shapeless"
+        })
+    elseif recipe_type == "cooking" then
+        core.register_craft({
+            output = output[1],
+            recipe = input[1],
+            type = "cooking"
+        })
+    elseif recipe_type =="fuel" then
+        core.register_craft({
+            type = "fuel",
+            recipe = input[1],
+            burntime = time
+        })
+    else
+        --another line whose back i broke
+        core.log("warning", "[unnamed_tech_mod] Recipe type " .. recipe_type
+            .. " is not supported for automatic registration!")
+    end
 end
 --tries to add items, and assumes dst is output.
 function unnamed_tech_mod.attempt_add_items(inventory, items, rounds)
     local successcount = 0
     rounds = rounds or 1
 
-    for i = 1, rounds do
+    for _ = 1, rounds do
         local backup = inventory:get_list("dst")
         for _, item in ipairs(items) do
             local leftover = inventory:add_item("dst", ItemStack(item))
@@ -72,7 +143,7 @@ function unnamed_tech_mod.remove_items(inventory, items, rounds)
         to_remove:set_count(to_remove:get_count() * rounds)
         inventory:remove_item("src", to_remove)
     end
-end 
+end
 --gets a recipe from a table(for multi input)
 --order matters!
 function unnamed_tech_mod.get_multi_recipe(items, recipe_type, time)
@@ -118,10 +189,11 @@ function unnamed_tech_mod.get_single_recipe(item, recipe_type, time)
     local recipe = typedata.recipes[key]
 
     if not recipe then return false end
-    
+
     --number of times machine can afford to process
-    local rounds = math.min(math.floor(item:get_count() / recipe.count[1]), time and math.floor(time / recipe.time) or 1)
-    
+    --luacheck said it was 1 too long...
+    local rounds = math.min(math.floor(item:get_count()/recipe.count[1]), time and math.floor(time / recipe.time) or 1)
+
     return recipe, rounds, key
 end
 

@@ -27,7 +27,7 @@ local function make_formspec(input_slots, output_slots)
 end
 
 --functions to make this respect protections
-local function allow_metadata_inventory_move(pos, from_list, from_index, to_list, to_index, count, player)
+local function allow_metadata_inventory_move(pos, _, _, to_list, _, count, player)
     if core.is_protected(pos, player:get_player_name()) or to_list == "dst" then
         return 0
     end
@@ -35,7 +35,7 @@ local function allow_metadata_inventory_move(pos, from_list, from_index, to_list
     return count
 end
 
-local function allow_metadata_inventory_take(pos, listname, index, stack, player)
+local function allow_metadata_inventory_take(pos, _, _, stack, player)
     if core.is_protected(pos, player:get_player_name()) then
         return 0
     end
@@ -43,7 +43,7 @@ local function allow_metadata_inventory_take(pos, listname, index, stack, player
     return stack:get_count()
 end
 
-local function allow_metadata_inventory_put(pos, listname, index, stack, player)
+local function allow_metadata_inventory_put(pos, listname, _, stack, player)
     if core.is_protected(pos, player:get_player_name()) or listname == "dst" then
         return 0
     end
@@ -63,11 +63,11 @@ local function notify_change(pos)
     core.get_meta(pos):set_int("changed", 1)
 end
 
-local function on_metadata_inventory_put(pos, listname, index, stack, player)
+local function on_metadata_inventory_put(pos, _, _, _, _)
     notify_change(pos)
 end
 
-local function on_metadata_inventory_take(pos, listname, index, stack, player)
+local function on_metadata_inventory_take(pos, _, _, _, _)
     notify_change(pos)
 end
 
@@ -95,7 +95,6 @@ function unnamed_tech_mod.register_basic_machine(name, data)
         timer:start(timer_interval)
     end
 
-    
 data.on_timer = function(pos, elapsed)
     local meta = core.get_meta(pos)
     local inv = meta:get_inventory()
@@ -221,14 +220,6 @@ end
     --notify changes to make the machine check more often
     data.on_metadata_inventory_put = on_metadata_inventory_put
     data.on_metadata_inventory_take = on_metadata_inventory_take
-
-
-
-
-
-
-    
-
 
 
     unnamed_tech_mod.register_power_node(name, data)

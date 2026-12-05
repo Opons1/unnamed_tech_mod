@@ -56,7 +56,7 @@ local function schedule_clear(time, hash)
     local hashes = powerclear[target_time]
     if hashes then
         hashes[hash] = true
-    else 
+    else
         powerclear[target_time] = {[hash] = true}
     end
     return target_time
@@ -320,7 +320,7 @@ function unnamed_tech_mod.remove_node(pos)
     end
 
 end
---adds a node to the network(do not use anything past demand) 
+--adds a node to the network(do not use anything past demand)
 function unnamed_tech_mod.add_node(pos, type, supply, demand, time)
     if time then
         time = time - current_time
@@ -329,13 +329,13 @@ function unnamed_tech_mod.add_node(pos, type, supply, demand, time)
             supply = 0
             demand = 0
         end
-    end    
+    end
     local hash = core.hash_node_position(pos)
     --if there is already a connection
-    if postonetwork[hash] then return postonetwork[hash] end 
+    if postonetwork[hash] then return postonetwork[hash] end
 
-    local supply = supply or 0
-    local demand = demand or 0
+    if not supply then supply = 0 end
+    if not demand then demand = 0 end
 
     local adjacent = get_adjacent_networks(pos, type)
     local netid
@@ -358,7 +358,7 @@ function unnamed_tech_mod.add_node(pos, type, supply, demand, time)
     unnamed_tech_mod.set_node_power(hash, supply, demand, time)
     return netid
 end
---gets network at pos 
+--gets network at pos
 function unnamed_tech_mod.get_network_at(pos)
     local hash = core.hash_node_position(pos)
     local netid = postonetwork[hash]
@@ -424,9 +424,11 @@ core.register_craftitem("unnamed_tech_mod:network_inspector", {
             for _ in pairs(networknodes[netid] or {}) do
                 count = count + 1
             end
-
-            core.chat_send_player(playername, "Id: " .. netid .. " Supply: " .. net.supply .. " Demand: " .. net.demand .. " Type: " .. net.type .. " count: " .. count)
+            --another back broken
+            core.chat_send_player(playername, "Id: " .. netid .. " Supply: " .. net.supply
+                .. " Demand: " .. net.demand .. " Type: " .. net.type .. " count: " .. count)
         end
+        return itemstack
     end
 })
 --saving the network
@@ -437,8 +439,8 @@ function unnamed_tech_mod.save(hash)
         local metadata = {
             fields = {}
         }
-        for hash, data in pairs(nodedata) do
-            metadata.fields[hash_to_string(hash)] = core.serialize(nodedata[hash])
+        for h, _ in pairs(nodedata) do
+            metadata.fields[hash_to_string(h)] = core.serialize(nodedata[h])
         end
         storage:from_table(metadata)
         storage:set_int("last_network_update", last_network_update)
@@ -453,7 +455,7 @@ function unnamed_tech_mod.load()
         if hash then
             local data = core.deserialize(datastring)
             local pos = core.get_position_from_hash(hash)
-            local time 
+            local time
             if data then
                 if data.time and data.time > current_time then
                     time = data.time
@@ -464,7 +466,7 @@ function unnamed_tech_mod.load()
     end
 end
 --does all the globalstep stuff
-core.register_globalstep(function(dtime)
+core.register_globalstep(function()
     --update the time
     update_time()
     --clear expiration queue
