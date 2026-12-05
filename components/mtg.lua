@@ -1,26 +1,5 @@
 local components = unnamed_tech_mod.components
 
---register component types
-components.register_craftitem("ingot", {
-    description = "Ingot",
-    texture = "unnamed_tech_mod_ingot.png"
-})
-
-components.register_craftitem("lump", {
-    description = "Lump",
-    texture = "unnamed_tech_mod_lump.png"
-})
-
-components.register_node("block", {
-    description = "Block",
-    texture = "unnamed_tech_mod_block.png"
-})
-
-components.register_node("ore", {
-    description = "Ore",
-    texture = "unnamed_tech_mod_ore.png"
-})
-
 --register materials
 components.register_material("copper", {
     description = "Copper",
@@ -31,7 +10,8 @@ components.register_material("copper", {
         lump = "default:copper_lump",
         block = "default:copperblock",
         ore = "default:stone_with_copper"
-    }
+    },
+    seed = 1000
 })
 
 components.register_material("tin", {
@@ -43,7 +23,8 @@ components.register_material("tin", {
         lump = "default:tin_lump",
         block = "default:tinblock",
         ore = "default:stone_with_tin"
-    }
+    },
+    seed = 1001
 })
 
 components.register_material("steel", {
@@ -52,12 +33,11 @@ components.register_material("steel", {
     groups = {metal = 1},
     existing_components = {
         ingot = "default:steel_ingot",
-        block = "default:steelblock"
+        lump = "default:iron_lump",
+        block = "default:steelblock",
+        ore = "default:stone_with_iron"
     },
-    exclude = {
-        lump = true,
-        ore = true
-    }
+    seed = 1002
 })
 
 components.register_material("bronze", {
@@ -71,7 +51,8 @@ components.register_material("bronze", {
     exclude = {
         lump = true,
         ore = true
-    }
+    },
+    seed = 1003
 })
 
 components.register_material("gold", {
@@ -83,7 +64,8 @@ components.register_material("gold", {
         lump = "default:gold_lump",
         block = "default:goldblock",
         ore = "default:stone_with_gold"
-    }
+    },
+    seed = 1004
 })
 
 components.register_material("mese", {
@@ -97,7 +79,8 @@ components.register_material("mese", {
     },
     exclude = {
         lump = true
-    }
+    },
+    seed = 1005
 })
 
 components.register_material("diamond", {
@@ -111,5 +94,6 @@ components.register_material("diamond", {
     },
     exclude = {
         lump = true
-    }
+    },
+    seed = 1006
 })

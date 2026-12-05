@@ -28,7 +28,11 @@ local function register_material_component(material_name, material_def, componen
     local def = {}
     def.description = material_def.description .. " " .. component_def.description
     def.groups = utils.table_merge(material_def.groups, component_def.groups)
-    def.inventory_image = component_def.texture
+    def.inventory_image = component_def.texture .. "^[multiply:" .. material_def.color
+
+    if component_def.func then
+        component_def.func(name, def, material_name, material_def, component_name, component_def)
+    end
 
     core.register_craftitem(":" .. name, def)
 
@@ -49,7 +53,12 @@ local function register_material_node(material_name, material_def, component_nam
     local def = {}
     def.description = material_def.description .. " " .. component_def.description
     def.groups = utils.table_merge(material_def.groups, component_def.groups)
-    def.tiles = {component_def.texture}
+
+    def.tiles = {component_def.texture .. "^[multiply:" .. material_def.color}
+
+    if component_def.func then
+        component_def.func(name, def, material_name, material_def, component_name, component_def)
+    end
 
     core.register_node(":" .. name, def)
 
@@ -101,6 +110,8 @@ function components.register_material(name, data)
     def.mask = data.mask
     def.groups = data.groups or {}
     def.exclude = data.exclude or {}
+    def.func = data.func
+    def.seed = data.seed
 
     components.materials[name] = def
     components.material_items[name] = {}
@@ -125,6 +136,7 @@ function components.register_node(name, data)
     def.texture = data.texture or "blank.png"
     def.groups = data.groups or {}
     def.recipe = data.recipe
+    def.func = data.func
 
     components.types.nodes[name] = def
 
@@ -142,6 +154,7 @@ function components.register_craftitem(name, data)
     def.texture = data.texture or "blank.png"
     def.groups = data.groups or {}
     def.recipe = data.recipe
+    def.func = data.func
 
     components.types.craftitems[name] = def
 
@@ -175,3 +188,6 @@ end)
 local df = utils.getdf("components")
 
 df("mtg.lua")
+df("materials.lua")
+df("components.lua")
+

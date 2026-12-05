@@ -12,7 +12,7 @@ function unnamed_tech_mod.utils.random_from_table(tbl, seed)
     if seed then
         math.randomseed(seed)
     end
-    return tbl[#math.random(#tbl)]
+    return tbl[math.random(#tbl)]
 end
 --gets the dofile function
 function unnamed_tech_mod.utils.getdf(path)
