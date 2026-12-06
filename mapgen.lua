@@ -33,12 +33,12 @@ end
 --to preserve randomness for other mods using math.random
 
 local function get_random_ore(seed)
-    local new_seed = math.random(1, 2147483647)
+    local prev_seed = math.random(1, 2147483647)
 
     math.randomseed(seed)
     local index = math.random(1, LCM)
 
-    math.randomseed(new_seed)
+    math.randomseed(prev_seed)
     return ore_spawn[index]
 end
 --gets a seed from a position

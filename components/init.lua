@@ -193,8 +193,10 @@ core.register_on_mods_loaded(function()
 end)
 
 local df = utils.getdf("components")
-
+df("basic_craftitems.lua")
+df("nodes.lua")
 df("mtg.lua")
 df("materials.lua")
 df("components.lua")
+
 

@@ -3,4 +3,6 @@ local function df(file)
 end
 df("recipe.lua")
 df("basic_machine.lua")
+df("pre_electric/init.lua")
+
 df("LV/init.lua")

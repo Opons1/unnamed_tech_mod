@@ -15,3 +15,4 @@ df("cables/init.lua")
 df("machines/init.lua")
 
 core.register_mapgen_script(mp .. "/mapgen.lua")
+df("worldgen.lua")

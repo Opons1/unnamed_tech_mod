@@ -5,5 +5,6 @@ globals = {
     "ItemStack",
     "table",
     "vector",
-    "VoxelArea"
+    "VoxelArea",
+    "default"
 }

@@ -2,10 +2,12 @@ local components = unnamed_tech_mod.components
 local utils = unnamed_tech_mod.utils
 
 --turns the texture basically pure white
+--commented to luacheck doesnt complain
+--[[
 local function blank(tile)
     return "(".. tile.. "^[brighten^[brighten^[brighten)"
 end
-
+]]
 local BASE_INGOT = "default_steel_ingot.png"
 --register component types
 components.register_craftitem("ingot", {
@@ -110,8 +112,6 @@ components.register_node("ore", {
         .. utils.random_from_table(usableoretextures, material_def.seed or 1234) .. ")"
         def.tiles = {tile}
         def.drop = components.get_material_item(material_name, "lump")
-        def.paramtype = "light"
-        def.light_source = 14
 
         local extdata = material_def.extdata.ores
         --default of 1 in 200

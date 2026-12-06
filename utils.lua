@@ -9,10 +9,16 @@ function unnamed_tech_mod.utils.table_merge(table1, table2)
 end
 -- requires a properly indexed table
 function unnamed_tech_mod.utils.random_from_table(tbl, seed)
+    local prev_seed
     if seed then
+        prev_seed = math.random(1, 2147483647)
         math.randomseed(seed)
     end
-    return tbl[math.random(#tbl)]
+    local ret = tbl[math.random(#tbl)]
+    if prev_seed then 
+        math.randomseed(prev_seed)
+    end
+    return ret
 end
 --gets the dofile function
 function unnamed_tech_mod.utils.getdf(path)
