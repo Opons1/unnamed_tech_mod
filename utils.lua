@@ -22,3 +22,45 @@ function unnamed_tech_mod.utils.getdf(path)
     end
     return df
 end
+--gets the prime factors of a number
+--has ore gen gone too far?
+function unnamed_tech_mod.utils.get_factors(num)
+    local number = num
+    local factors = {}
+    local factor = 2
+    while factor * factor <= number do
+        while number % factor == 0 do
+            factors[factor] = (factors[factor] and factors[factor] + 1) or 1
+            number = number / factor
+        end
+        factor = factor + 1
+    end
+
+    if number > 1 then
+        factors[number] = (factors[number] and factors[number] + 1) or 1
+    end
+
+    return factors
+end
+--crazy how i actually use this
+--gets the lcm of a table of numbers
+function unnamed_tech_mod.utils.lcm(nums)
+    local factors_lcm = {}
+    --get the minimum factors needed for every number
+    for _, num in ipairs(nums) do
+        local factors = unnamed_tech_mod.utils.get_factors(num)
+        for number, count in pairs(factors) do
+            if not factors_lcm[number] then
+                factors_lcm[number] = count
+            elseif factors_lcm[number] < count then
+                factors_lcm[number] = count
+            end
+        end
+    end
+    --turn it into a number
+    local lcm = 1
+    for num, amount in pairs(factors_lcm) do
+        lcm = lcm * num ^ amount
+    end
+    return lcm
+end

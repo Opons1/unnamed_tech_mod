@@ -112,6 +112,7 @@ function components.register_material(name, data)
     def.exclude = data.exclude or {}
     def.func = data.func
     def.seed = data.seed
+    def.extdata = data.extdata or {}
 
     components.materials[name] = def
     components.material_items[name] = {}
@@ -125,6 +126,12 @@ function components.register_material(name, data)
     for component_name, component_def in pairs(components.types.craftitems) do
         if not def.exclude[component_name] then
             register_material_component(name, def, component_name, component_def)
+        end
+    end
+
+    for component_name, component_def in pairs(components.types.nodes) do
+        if not def.exclude[component_name] then
+            register_material_node(name, def, component_name, component_def)
         end
     end
 end

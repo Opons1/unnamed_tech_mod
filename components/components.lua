@@ -86,17 +86,23 @@ components.register_node("block", {
 
 --list of ore skeletons to use
 local usableoretextures = {
-	blank("default_mineral_coal.png"),
-	blank("default_mineral_iron.png"),
-    blank("default_mineral_copper.png"),
-	blank("default_mineral_tin.png"),
-	blank("default_mineral_mese.png"),
-	blank("default_mineral_diamond.png"),
+    "unnamed_tech_mod_ore_1.png",
+    "unnamed_tech_mod_ore_2.png",
+    "unnamed_tech_mod_ore_3.png",
+    "unnamed_tech_mod_ore_4.png",
+    "unnamed_tech_mod_ore_5.png",
 }
+--will send to the mapgen thread
+--some history:
+--i used core.register_ore as a scatter before
+--but for some reason only zinc, aluminum, and nickel ever showed up
+--so now i will use mapgen thread
+
+local registered_ores = {}
 
 components.register_node("ore", {
     description = "Ore",
-    func = function(_, def, material_name, material_def, _, _)
+    func = function(name, def, material_name, material_def, _, _)
         local color = material_def.color
         --yet another back broken for the sake of luacheck
         --this is overlaying a noise-like texture(variator) over the skeleton and coloring it
@@ -104,5 +110,34 @@ components.register_node("ore", {
         .. utils.random_from_table(usableoretextures, material_def.seed or 1234) .. ")"
         def.tiles = {tile}
         def.drop = components.get_material_item(material_name, "lump")
+        def.paramtype = "light"
+        def.light_source = 14
+
+        local extdata = material_def.extdata.ores
+        --default of 1 in 200
+        local scarcity = 200
+        local max_y = -100
+        local min_y = -30000
+        --ore spawning
+        if extdata then
+            if extdata.scarcity then scarcity = extdata.scarcity end
+            if extdata.max_y then max_y = extdata.max_y end
+            if extdata.min_y then min_y = extdata.min_y end
+        end
+
+        local oredata = {
+            --one in how many mapblocks have it?
+            scarcity = scarcity,
+            --max y level
+            max_y = max_y,
+            --min y level
+            min_y = min_y,
+            --name of the node to spawn
+            name = name
+        }
+        table.insert(registered_ores, oredata)
     end
 })
+core.register_on_mods_loaded(function()
+    core.ipc_set("unnamed_tech_mod:ores", registered_ores)
+end)
