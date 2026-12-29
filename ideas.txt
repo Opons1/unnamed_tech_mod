@@ -1,0 +1,30 @@
+alloy furnace for first alloys-powered by fuel
+
+anvil for crushing brittle items early on such as coal
+
+tools for early game crafting that get replaced by machines
+saw that gets 6 planks instead of 4 from wood
+hammer that mines in a 3x3 but is 5 times slower
+extration item that gets more yield from an ores
+a exporting item that can preserve some items
+
+coke oven?
+
+create a forceload mod that this depends on
+which depends on a mapblock meta mod
+which also has a protection mod
+
+tubelib2 based item transport system?
+
+prospecting systems to find the ores(data supplied by gennotify)
+
+some psuedo fluid system where fluids are just items
+
+Batteries hopefully
+
+robots that load the area around them
+
+machines that slowly extract ore from a deposit location-forever
+
+Lategame machines such as asteroid teleporters
+10x10 crafting table-tee

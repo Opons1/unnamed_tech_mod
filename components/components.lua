@@ -67,6 +67,7 @@ components.register_craftitem("iron_spool_with_wire", {
         def.description = "Iron Spool with " .. def.description .. "Wire"
         def.inventory_image = "unnamed_tech_mod_empty_spool_iron.png^(" .. def.inventory_image .. ")"
         def.groups[material_name .. "_spooled"] = 1
+        return true
     end
 })
 
@@ -77,12 +78,14 @@ components.register_craftitem("plastic_spool_with_wire", {
         def.description = "Plastic Spool with " .. def.description .. "Wire"
         def.inventory_image = "unnamed_tech_mod_empty_spool_plastic.png^(" .. def.inventory_image .. ")"
         def.groups[material_name .. "_spooled"] = 1
+        return true
     end
 })
 
 components.register_node("block", {
     description = "Block",
-    texture = "unnamed_tech_mod_block.png"
+    texture = "unnamed_tech_mod_block.png",
+    hardness = 1
 })
 --vary the ore texture
 
@@ -136,8 +139,33 @@ components.register_node("ore", {
             name = name
         }
         table.insert(registered_ores, oredata)
+        return true
     end
 })
 core.register_on_mods_loaded(function()
     core.ipc_set("unnamed_tech_mod:ores", registered_ores)
 end)
+
+components.register_node("anvil", {
+    description = "Anvil",
+    texture = "unnamed_tech_mod_block.png^[colorize:#000000:40",
+    hardness = 1,
+
+    func = function(_, def, _, _, _, _)
+        def.drawtype = "nodebox"
+        def.paramtype = "light"
+        def.paramtype2 = "facedir"
+
+        def.node_box = {
+            type = "fixed",
+            fixed = {
+                {-0.2500, -0.5000, -0.4375, 0.2500, -0.3125, 0.4375},
+                {-0.1875, -0.3125, -0.3125, 0.1875, -0.0625, 0.3125},
+                {-0.2500, -0.0625, -0.3750, 0.2500, 0.0625, 0.3750}
+            }
+        }
+
+        def.selection_box = def.node_box
+        def.collision_box = def.node_box
+    end
+})

@@ -1,6 +1,9 @@
 unnamed_tech_mod.utils = {}
 --merges table 1 and 2 together, returning a third table
 function unnamed_tech_mod.utils.table_merge(table1, table2)
+    if not table1 then table1 = {} end
+    if not table2 then table2 = {} end
+
     local result = table.copy(table1)
     for key, value in pairs(table2) do
         result[key] = value

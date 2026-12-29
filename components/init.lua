@@ -30,13 +30,14 @@ local function register_material_component(material_name, material_def, componen
     def.groups = utils.table_merge(material_def.groups, component_def.groups)
     def.inventory_image = component_def.texture .. "^[multiply:" .. material_def.color
 
+    local can_make = true
     if component_def.func then
-        component_def.func(name, def, material_name, material_def, component_name, component_def)
+        can_make = component_def.func(name, def, material_name, material_def, component_name, component_def)
     end
-
-    core.register_craftitem(":" .. name, def)
-
-    components.material_items[material_name][component_name] = name
+    if can_make then
+        core.register_craftitem(":" .. name, def)
+        components.material_items[material_name][component_name] = name
+    end
 end
 
 local function register_material_node(material_name, material_def, component_name, component_def)
@@ -52,17 +53,22 @@ local function register_material_node(material_name, material_def, component_nam
 
     local def = {}
     def.description = material_def.description .. " " .. component_def.description
-    def.groups = utils.table_merge(material_def.groups, component_def.groups)
+    def.groups = utils.table_merge(utils.table_merge(material_def.groups, component_def.groups), material_def.node_groups)
 
-    def.tiles = {component_def.texture .. "^[multiply:" .. material_def.color}
-
-    if component_def.func then
-        component_def.func(name, def, material_name, material_def, component_name, component_def)
+    if not def.groups.level then
+        def.groups.level = material_def.node_level
     end
 
-    core.register_node(":" .. name, def)
+    def.tiles = {component_def.texture .. "^[multiply:" .. material_def.color}
+    local can_make = true
+    if component_def.func then
+        can_make = component_def.func(name, def, material_name, material_def, component_name, component_def)
+    end
+    if can_make then
+        core.register_node(":" .. name, def)
+        components.material_items[material_name][component_name] = name
+    end
 
-    components.material_items[material_name][component_name] = name
 end
 
 local function register_recipe(material, component, recipe_def)
@@ -113,6 +119,8 @@ function components.register_material(name, data)
     def.func = data.func
     def.seed = data.seed
     def.extdata = data.extdata or {}
+    def.node_level = data.node_level
+    def.node_groups = data.node_groups or {}
 
     components.materials[name] = def
     components.material_items[name] = {}

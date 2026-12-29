@@ -3,6 +3,9 @@ local components = unnamed_tech_mod.components
 components.register_material("aluminum", {
     description = "Aluminum",
     color = "#D6DCE5",
+    groups = {metal = 1},
+    node_groups = {cracky = 2},
+    node_level = 1,
     seed = 0,
     extdata = {
         ores = {
@@ -16,6 +19,9 @@ components.register_material("aluminum", {
 components.register_material("nickel", {
     description = "Nickel",
     color = "#D0D5CC",
+    groups = {metal = 1},
+    node_groups = {cracky = 1},
+    node_level = 2,
     seed = 1,
     extdata = {
         ores = {
@@ -29,6 +35,9 @@ components.register_material("nickel", {
 components.register_material("zinc", {
     description = "Zinc",
     color = "#D0D5DA",
+    groups = {metal = 1},
+    node_groups = {cracky = 2},
+    node_level = 1,
     seed = 2,
     extdata = {
         ores = {
@@ -42,6 +51,9 @@ components.register_material("zinc", {
 components.register_material("lead", {
     description = "Lead",
     color = "#AEB4C2",
+    groups = {metal = 1},
+    node_groups = {cracky = 2},
+    node_level = 1,
     seed = 3,
     extdata = {
         ores = {
@@ -55,6 +67,9 @@ components.register_material("lead", {
 components.register_material("magnesium", {
     description = "Magnesium",
     color = "#E1E3E6",
+    groups = {metal = 1},
+    node_groups = {cracky = 2},
+    node_level = 1,
     seed = 4,
     extdata = {
         ores = {
@@ -68,6 +83,9 @@ components.register_material("magnesium", {
 components.register_material("chromium", {
     description = "Chromium",
     color = "#D5DEE8",
+    groups = {metal = 1},
+    node_groups = {cracky = 1},
+    node_level = 2,
     seed = 5,
     extdata = {
         ores = {
@@ -81,6 +99,9 @@ components.register_material("chromium", {
 components.register_material("cobalt", {
     description = "Cobalt",
     color = "#789ACB",
+    groups = {metal = 1},
+    node_groups = {cracky = 1},
+    node_level = 2,
     seed = 6,
     extdata = {
         ores = {
@@ -94,6 +115,9 @@ components.register_material("cobalt", {
 components.register_material("titanium", {
     description = "Titanium",
     color = "#C5D0DF",
+    groups = {metal = 1},
+    node_groups = {cracky = 1},
+    node_level = 3,
     seed = 7,
     extdata = {
         ores = {
@@ -107,6 +131,9 @@ components.register_material("titanium", {
 components.register_material("tungsten", {
     description = "Tungsten",
     color = "#A5AAB5",
+    groups = {metal = 1},
+    node_groups = {cracky = 1},
+    node_level = 3,
     seed = 8,
     extdata = {
         ores = {
@@ -120,6 +147,9 @@ components.register_material("tungsten", {
 components.register_material("manganese", {
     description = "Manganese",
     color = "#A99EAA",
+    groups = {metal = 1},
+    node_groups = {cracky = 2},
+    node_level = 2,
     seed = 9,
     extdata = {
         ores = {
@@ -133,6 +163,9 @@ components.register_material("manganese", {
 components.register_material("vanadium", {
     description = "Vanadium",
     color = "#9BAAC8",
+    groups = {metal = 1},
+    node_groups = {cracky = 1},
+    node_level = 2,
     seed = 10,
     extdata = {
         ores = {
@@ -146,6 +179,9 @@ components.register_material("vanadium", {
 components.register_material("molybdenum", {
     description = "Molybdenum",
     color = "#ADB4C2",
+    groups = {metal = 1},
+    node_groups = {cracky = 1},
+    node_level = 3,
     seed = 11,
     extdata = {
         ores = {
@@ -159,6 +195,9 @@ components.register_material("molybdenum", {
 components.register_material("silver", {
     description = "Silver",
     color = "#E8EAF0",
+    groups = {metal = 1},
+    node_groups = {cracky = 1},
+    node_level = 1,
     seed = 12,
     extdata = {
         ores = {
@@ -172,6 +211,9 @@ components.register_material("silver", {
 components.register_material("platinum", {
     description = "Platinum",
     color = "#E4DED5",
+    groups = {metal = 1},
+    node_groups = {cracky = 1},
+    node_level = 3,
     seed = 13,
     extdata = {
         ores = {
@@ -185,6 +227,9 @@ components.register_material("platinum", {
 components.register_material("palladium", {
     description = "Palladium",
     color = "#D2D1D5",
+    groups = {metal = 1},
+    node_groups = {cracky = 1},
+    node_level = 2,
     seed = 14,
     extdata = {
         ores = {
@@ -198,6 +243,9 @@ components.register_material("palladium", {
 components.register_material("lithium", {
     description = "Lithium",
     color = "#E5E7EA",
+    groups = {metal = 1},
+    node_groups = {cracky = 2},
+    node_level = 1,
     seed = 15,
     extdata = {
         ores = {
@@ -211,6 +259,9 @@ components.register_material("lithium", {
 components.register_material("gallium", {
     description = "Gallium",
     color = "#CFDCEC",
+    groups = {metal = 1},
+    node_groups = {cracky = 2},
+    node_level = 1,
     seed = 16,
     extdata = {
         ores = {
@@ -224,6 +275,9 @@ components.register_material("gallium", {
 components.register_material("bismuth", {
     description = "Bismuth",
     color = "#B49BCB",
+    groups = {metal = 1},
+    node_groups = {cracky = 2},
+    node_level = 1,
     seed = 17,
     extdata = {
         ores = {
@@ -237,6 +291,9 @@ components.register_material("bismuth", {
 components.register_material("antimony", {
     description = "Antimony",
     color = "#B0AFBA",
+    groups = {metal = 1},
+    node_groups = {cracky = 2},
+    node_level = 1,
     seed = 18,
     extdata = {
         ores = {
@@ -250,6 +307,9 @@ components.register_material("antimony", {
 components.register_material("uranium", {
     description = "Uranium",
     color = "#A5C76B",
+    groups = {metal = 1},
+    node_groups = {cracky = 1},
+    node_level = 3,
     seed = 19,
     extdata = {
         ores = {
@@ -263,6 +323,9 @@ components.register_material("uranium", {
 components.register_material("thorium", {
     description = "Thorium",
     color = "#C4B58A",
+    groups = {metal = 1},
+    node_groups = {cracky = 1},
+    node_level = 3,
     seed = 20,
     extdata = {
         ores = {
@@ -276,6 +339,9 @@ components.register_material("thorium", {
 components.register_material("iridium", {
     description = "Iridium",
     color = "#B0B9CB",
+    groups = {metal = 1},
+    node_groups = {cracky = 1},
+    node_level = 3,
     seed = 21,
     extdata = {
         ores = {
@@ -289,6 +355,9 @@ components.register_material("iridium", {
 components.register_material("osmium", {
     description = "Osmium",
     color = "#A0ACBC",
+    groups = {metal = 1},
+    node_groups = {cracky = 1},
+    node_level = 3,
     seed = 22,
     extdata = {
         ores = {
@@ -302,6 +371,9 @@ components.register_material("osmium", {
 components.register_material("rhodium", {
     description = "Rhodium",
     color = "#D7D9E0",
+    groups = {metal = 1},
+    node_groups = {cracky = 1},
+    node_level = 3,
     seed = 23,
     extdata = {
         ores = {
@@ -315,6 +387,9 @@ components.register_material("rhodium", {
 components.register_material("ruthenium", {
     description = "Ruthenium",
     color = "#ADB3BE",
+    groups = {metal = 1},
+    node_groups = {cracky = 1},
+    node_level = 3,
     seed = 24,
     extdata = {
         ores = {
@@ -328,6 +403,9 @@ components.register_material("ruthenium", {
 components.register_material("neodymium", {
     description = "Neodymium",
     color = "#C2B1D8",
+    groups = {metal = 1},
+    node_groups = {cracky = 2},
+    node_level = 2,
     seed = 25,
     extdata = {
         ores = {
@@ -341,6 +419,9 @@ components.register_material("neodymium", {
 components.register_material("cerium", {
     description = "Cerium",
     color = "#D0D0C5",
+    groups = {metal = 1},
+    node_groups = {cracky = 2},
+    node_level = 2,
     seed = 26,
     extdata = {
         ores = {
@@ -354,6 +435,9 @@ components.register_material("cerium", {
 components.register_material("lanthanum", {
     description = "Lanthanum",
     color = "#D0D5D9",
+    groups = {metal = 1},
+    node_groups = {cracky = 2},
+    node_level = 2,
     seed = 27,
     extdata = {
         ores = {
@@ -367,6 +451,9 @@ components.register_material("lanthanum", {
 components.register_material("yttrium", {
     description = "Yttrium",
     color = "#C4CDDC",
+    groups = {metal = 1},
+    node_groups = {cracky = 2},
+    node_level = 2,
     seed = 28,
     extdata = {
         ores = {
@@ -380,6 +467,9 @@ components.register_material("yttrium", {
 components.register_material("scandium", {
     description = "Scandium",
     color = "#D0D8E3",
+    groups = {metal = 1},
+    node_groups = {cracky = 1},
+    node_level = 2,
     seed = 29,
     extdata = {
         ores = {
@@ -393,6 +483,9 @@ components.register_material("scandium", {
 components.register_material("mercury", {
     description = "Mercury",
     color = "#C4CAD5",
+    groups = {metal = 1},
+    node_groups = {cracky = 2},
+    node_level = 1,
     seed = 30,
     extdata = {
         ores = {
