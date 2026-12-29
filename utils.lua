@@ -15,7 +15,7 @@ function unnamed_tech_mod.utils.random_from_table(tbl, seed)
         math.randomseed(seed)
     end
     local ret = tbl[math.random(#tbl)]
-    if prev_seed then 
+    if prev_seed then
         math.randomseed(prev_seed)
     end
     return ret

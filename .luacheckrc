@@ -6,5 +6,6 @@ globals = {
     "table",
     "vector",
     "VoxelArea",
-    "default"
+    "default",
+    "PcgRandom"
 }

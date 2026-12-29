@@ -8,6 +8,9 @@ local utils = unnamed_tech_mod.utils
 --i set this up because for some reason ore wasnt spawning when i used core.register_ore
 --decided to set it up to be mapblock aligned
 local ores = core.ipc_get("unnamed_tech_mod:ores")
+--sort it so i can do pairs for loops i think
+--i spent a long while figuring out why mod code was not deterministic, and sorting fixed it so yeah
+table.sort(ores, function(a, b) return a.name < b.name end)
 --apparently it is convention for constants to be all caps
 local scarcities = {}
 --get the highest rarity item
@@ -33,23 +36,18 @@ end
 --to preserve randomness for other mods using math.random
 
 local function get_random_ore(seed)
-    local prev_seed = math.random(1, 2147483647)
-
-    math.randomseed(seed)
-    local index = math.random(1, LCM)
-
-    math.randomseed(prev_seed)
-    return ore_spawn[index]
+    local random = PcgRandom(seed)
+    local index = random:next(1, LCM)
+    return ore_spawn[index], random
 end
 --gets a seed from a position
 local floor = math.floor
---had i done this properly this would have given 37 bit numbers
---so instead we get this abomination
+--just use pcgrandom atp
 local function get_seed_from_pos(pos)
     local x = floor(pos.x / 16) + 2048
     local y = floor(pos.y / 16) + 2048
     local z = floor(pos.z / 16) + 2048
-    return (x + y * 4096 + z * 1000003) % 2147483647
+    return x + y * 4096 + z * 16777216
 end
 
 local c_stone = core.get_content_id("default:stone")
@@ -66,7 +64,7 @@ core.register_on_generated(function(vm, minp, maxp)
     for min_x = x0, x1, 16 do
         for min_y = y0, y1, 16 do
             for min_z = z0, z1, 16 do
-                local ore = get_random_ore(get_seed_from_pos({x = min_x, y = min_y, z = min_z}))
+                local ore, random = get_random_ore(get_seed_from_pos({x = min_x, y = min_y, z = min_z}))
                 local max_x = min_x + 15
                 local max_y = min_y + 15
                 local max_z = min_z + 15
@@ -81,7 +79,7 @@ core.register_on_generated(function(vm, minp, maxp)
                                 local vi = area:index(x, y, z)
 
                                 if data[vi] == c_stone then
-                                    local chance = math.random(1, 2)
+                                    local chance = random:next(1, 2)
 
                                     if chance == 1 then
                                         data[vi] = ore

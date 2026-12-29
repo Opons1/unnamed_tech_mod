@@ -1,21 +1,19 @@
 --constants
 local check_inverval = 20 --the interval the machine checks its inventory, when not driven by notify_change
 local timer_interval = 4 --how often the timer goes off
+
+local function centered(size, origin)
+    return origin + (5 - (size * 1.25 - 0.25)) / 2
+end
+
 local function make_formspec(input_slots, output_slots)
     local input_size = input_slots > 4 and 3 or input_slots > 1 and 2 or 1
     local output_size = output_slots > 4 and 3 or output_slots > 1 and 2 or 1
 
-    local function centered(size, origin)
-        return origin + (5 - (size * 1.25 - 0.25)) / 2
-    end
-
     return [[
         formspec_version[4]
         size[10,10]
-        no_prepend[]
-        listcolors[#88a9a6;#366663;#091716]
         bgcolor[#000000]
-        box[0.05,0.05;9.9,9.9;#474753FF]
     ]]
     .. "list[context;src;"
     .. centered(input_size, 0) .. "," .. centered(input_size, 0)
@@ -95,122 +93,122 @@ function unnamed_tech_mod.register_basic_machine(name, data)
         timer:start(timer_interval)
     end
 
-data.on_timer = function(pos, elapsed)
-    local meta = core.get_meta(pos)
-    local inv = meta:get_inventory()
-    local hash = core.hash_node_position(pos)
+    data.on_timer = function(pos, elapsed)
+        local meta = core.get_meta(pos)
+        local inv = meta:get_inventory()
+        local hash = core.hash_node_position(pos)
 
-    elapsed = elapsed or timer_interval
+        elapsed = elapsed or timer_interval
 
-    --has anything changed
-    local changed = meta:get_int("changed") == 1
-    local check_elapsed = meta:get_float("check_elapsed") + elapsed
+        --has anything changed
+        local changed = meta:get_int("changed") == 1
+        local check_elapsed = meta:get_float("check_elapsed") + elapsed
 
-    if changed then
-        meta:set_int("changed", 0)
-        meta:set_float("progress", 0)
-        meta:set_string("active_recipe", "")
-        check_elapsed = check_inverval
-    end
-
-    local active_recipe = meta:get_string("active_recipe")
-
-    --check for recipe
-    if changed or check_elapsed >= check_inverval or active_recipe == "" then
-        check_elapsed = 0
-
-        local recipe, _, key
-
-        if input_slots == 1 then
-            recipe, _, key = unnamed_tech_mod.get_single_recipe(
-                inv:get_stack("src", 1),
-                recipe_type
-            )
-        else
-            recipe, _, key = unnamed_tech_mod.get_multi_recipe(
-                inv:get_list("src"),
-                recipe_type
-            )
+        if changed then
+            meta:set_int("changed", 0)
+            meta:set_float("progress", 0)
+            meta:set_string("active_recipe", "")
+            check_elapsed = check_inverval
         end
 
-        if recipe then
-            meta:set_string("active_recipe", key)
-        else
-            meta:set_string("active_recipe", "")
-            meta:set_float("progress", 0)
-            unnamed_tech_mod.set_node_power(hash, 0, 0)
-            meta:set_float("check_elapsed", check_elapsed)
+        local active_recipe = meta:get_string("active_recipe")
+
+        --check for recipe
+        if changed or check_elapsed >= check_inverval or active_recipe == "" then
+            check_elapsed = 0
+
+            local recipe, _, key
+
+            if input_slots == 1 then
+                recipe, _, key = unnamed_tech_mod.get_single_recipe(
+                    inv:get_stack("src", 1),
+                    recipe_type
+                )
+            else
+                recipe, _, key = unnamed_tech_mod.get_multi_recipe(
+                    inv:get_list("src"),
+                    recipe_type
+                )
+            end
+
+            if recipe then
+                meta:set_string("active_recipe", key)
+            else
+                meta:set_string("active_recipe", "")
+                meta:set_float("progress", 0)
+                unnamed_tech_mod.set_node_power(hash, 0, 0)
+                meta:set_float("check_elapsed", check_elapsed)
+                return true
+            end
+        end
+
+        meta:set_float("check_elapsed", check_elapsed)
+
+        --request power
+        unnamed_tech_mod.set_node_power(
+            hash,
+            0,
+            demand,
+            timer_interval + 1
+        )
+
+        --check network
+        local _, network = unnamed_tech_mod.get_network_at(pos)
+
+        if not network or network.supply < network.demand then
             return true
         end
-    end
 
-    meta:set_float("check_elapsed", check_elapsed)
+        --progress
+        local time = meta:get_float("progress")
+        local speed = data.speed or 1
 
-    --request power
-    unnamed_tech_mod.set_node_power(
-        hash,
-        0,
-        demand,
-        timer_interval + 1
-    )
+        time = time + elapsed * speed
 
-    --check network
-    local _, network = unnamed_tech_mod.get_network_at(pos)
+        --get recipe
+        local recipe, rounds
 
-    if not network or network.supply < network.demand then
-        return true
-    end
-
-    --progress
-    local time = meta:get_float("progress")
-    local speed = data.speed or 1
-
-    time = time + elapsed * speed
-
-    --get recipe
-    local recipe, rounds
-
-    if input_slots == 1 then
-        recipe, rounds = unnamed_tech_mod.get_single_recipe(
-            inv:get_stack("src", 1),
-            recipe_type,
-            time
-        )
-    else
-        recipe, rounds = unnamed_tech_mod.get_multi_recipe(
-            inv:get_list("src"),
-            recipe_type,
-            time
-        )
-    end
-
-    if not recipe or rounds <= 0 then
-        meta:set_float("progress", time)
-        return true
-    end
-
-    --produce items
-    local completed = unnamed_tech_mod.attempt_add_items(
-        inv,
-        recipe.output,
-        rounds
-    )
-
-    if completed > 0 then
-        --remove ingredients
-        for i, item in ipairs(recipe.items) do
-            local stack = ItemStack(item)
-            stack:set_count(recipe.count[i] * completed)
-            inv:remove_item("src", stack)
+        if input_slots == 1 then
+            recipe, rounds = unnamed_tech_mod.get_single_recipe(
+                inv:get_stack("src", 1),
+                recipe_type,
+                time
+            )
+        else
+            recipe, rounds = unnamed_tech_mod.get_multi_recipe(
+                inv:get_list("src"),
+                recipe_type,
+                time
+            )
         end
 
-        time = time - completed * recipe.time
+        if not recipe or rounds <= 0 then
+            meta:set_float("progress", time)
+            return true
+        end
+
+        --produce items
+        local completed = unnamed_tech_mod.attempt_add_items(
+            inv,
+            recipe.output,
+            rounds
+        )
+
+        if completed > 0 then
+            --remove ingredients
+            for i, item in ipairs(recipe.items) do
+                local stack = ItemStack(item)
+                stack:set_count(recipe.count[i] * completed)
+                inv:remove_item("src", stack)
+            end
+
+            time = time - completed * recipe.time
+        end
+
+        meta:set_float("progress", time)
+
+        return true
     end
-
-    meta:set_float("progress", time)
-
-    return true
-end
 
     --protection stuff
     data.allow_metadata_inventory_put = allow_metadata_inventory_put
